@@ -1,0 +1,152 @@
+PARAMETERS: window=100, z_threshold=3.0, alpha=0.5, split=0.5/0.2/0.3, seed=42
+Detection delay: observations from start of window (truncated to test segment) to first detection; missed windows excluded.
+Z-score threshold fixed at spec value; Isolation Forest / Ensemble thresholds: max-F1 on calibration (fallback: 99th percentile of calibration scores if calibration has no anomalies).
+
+DATASET: machine_temperature_system_failure
+Rows raw/used: 22695/22683; missing values removed: 0; duplicate timestamps removed: 12
+Train/Calibration/Test observations (after warm-up): 11241/4537/6805; anomalous points in calibration/test: 0/1134
+
+METHOD: Z-SCORE
+Threshold: 3.000000 [fixed (spec)]
+Precision: 0.1155
+Recall: 0.0282
+F1: 0.0454
+ROC-AUC: 0.5464
+TP: 32
+FP: 245
+TN: 5426
+FN: 1102
+False Positive Rate: 0.0432
+Anomaly Windows: 2
+Detected Windows: 2
+Missed Windows: 0
+Mean Detection Delay: 349.00
+Median Detection Delay: 349.00
+
+METHOD: ISOLATION FOREST
+Threshold: 0.616043 [fallback_q99 (no calibration anomalies)]
+Precision: 0.7096
+Recall: 0.4374
+F1: 0.5412
+ROC-AUC: 0.9200
+TP: 496
+FP: 203
+TN: 5468
+FN: 638
+False Positive Rate: 0.0358
+Anomaly Windows: 2
+Detected Windows: 2
+Missed Windows: 0
+Mean Detection Delay: 20.00
+Median Detection Delay: 20.00
+
+METHOD: ENSEMBLE
+Threshold: 0.762610 [fallback_q99 (no calibration anomalies)]
+Precision: 0.5287
+Recall: 0.0732
+F1: 0.1286
+ROC-AUC: 0.8570
+TP: 83
+FP: 74
+TN: 5597
+FN: 1051
+False Positive Rate: 0.0130
+Anomaly Windows: 2
+Detected Windows: 2
+Missed Windows: 0
+Mean Detection Delay: 94.50
+Median Detection Delay: 94.50
+
+DATASET: ambient_temperature_system_failure
+Rows raw/used: 7267/7267; missing values removed: 0; duplicate timestamps removed: 0
+Train/Calibration/Test observations (after warm-up): 3533/1453/2181; anomalous points in calibration/test: 270/363
+
+METHOD: Z-SCORE
+Threshold: 3.000000 [fixed (spec)]
+Precision: 0.0000
+Recall: 0.0000
+F1: 0.0000
+ROC-AUC: 0.5446
+TP: 0
+FP: 11
+TN: 1807
+FN: 363
+False Positive Rate: 0.0061
+Anomaly Windows: 1
+Detected Windows: 0
+Missed Windows: 1
+Mean Detection Delay: N/A
+Median Detection Delay: N/A
+
+METHOD: ISOLATION FOREST
+Threshold: 0.555164 [max_F1_on_calibration]
+Precision: 0.2254
+Recall: 0.5868
+F1: 0.3257
+ROC-AUC: 0.6307
+TP: 213
+FP: 732
+TN: 1086
+FN: 150
+False Positive Rate: 0.4026
+Anomaly Windows: 1
+Detected Windows: 1
+Missed Windows: 0
+Mean Detection Delay: 5.00
+Median Detection Delay: 5.00
+
+METHOD: ENSEMBLE
+Threshold: 0.436688 [max_F1_on_calibration]
+Precision: 0.2200
+Recall: 0.6722
+F1: 0.3315
+ROC-AUC: 0.6154
+TP: 244
+FP: 865
+TN: 953
+FN: 119
+False Positive Rate: 0.4758
+Anomaly Windows: 1
+Detected Windows: 1
+Missed Windows: 0
+Mean Detection Delay: 3.00
+Median Detection Delay: 3.00
+
+SUMMARY TABLE
+Dataset | Method | Precision | Recall | F1 | ROC-AUC
+machine_temperature_system_failure | Z-SCORE | 0.1155 | 0.0282 | 0.0454 | 0.5464
+machine_temperature_system_failure | ISOLATION FOREST | 0.7096 | 0.4374 | 0.5412 | 0.9200
+machine_temperature_system_failure | ENSEMBLE | 0.5287 | 0.0732 | 0.1286 | 0.8570
+ambient_temperature_system_failure | Z-SCORE | 0.0000 | 0.0000 | 0.0000 | 0.5446
+ambient_temperature_system_failure | ISOLATION FOREST | 0.2254 | 0.5868 | 0.3257 | 0.6307
+ambient_temperature_system_failure | ENSEMBLE | 0.2200 | 0.6722 | 0.3315 | 0.6154
+
+SENSITIVITY ANALYSIS: WINDOW SIZE (alpha=0.50)
+Dataset | Window | Method | F1 | ROC-AUC
+machine_temperature_system_failure | window=50 | Z-SCORE | F1=0.0514 | ROC-AUC=0.5371
+machine_temperature_system_failure | window=50 | ISOLATION FOREST | F1=0.5260 | ROC-AUC=0.9241
+machine_temperature_system_failure | window=50 | ENSEMBLE | F1=0.2449 | ROC-AUC=0.8559
+machine_temperature_system_failure | window=100 | Z-SCORE | F1=0.0454 | ROC-AUC=0.5464
+machine_temperature_system_failure | window=100 | ISOLATION FOREST | F1=0.5412 | ROC-AUC=0.9200
+machine_temperature_system_failure | window=100 | ENSEMBLE | F1=0.1286 | ROC-AUC=0.8570
+machine_temperature_system_failure | window=200 | Z-SCORE | F1=0.0407 | ROC-AUC=0.5525
+machine_temperature_system_failure | window=200 | ISOLATION FOREST | F1=0.5463 | ROC-AUC=0.9116
+machine_temperature_system_failure | window=200 | ENSEMBLE | F1=0.0636 | ROC-AUC=0.8629
+ambient_temperature_system_failure | window=50 | Z-SCORE | F1=0.0535 | ROC-AUC=0.5270
+ambient_temperature_system_failure | window=50 | ISOLATION FOREST | F1=0.3342 | ROC-AUC=0.6221
+ambient_temperature_system_failure | window=50 | ENSEMBLE | F1=0.3077 | ROC-AUC=0.5964
+ambient_temperature_system_failure | window=100 | Z-SCORE | F1=0.0000 | ROC-AUC=0.5446
+ambient_temperature_system_failure | window=100 | ISOLATION FOREST | F1=0.3257 | ROC-AUC=0.6307
+ambient_temperature_system_failure | window=100 | ENSEMBLE | F1=0.3315 | ROC-AUC=0.6154
+ambient_temperature_system_failure | window=200 | Z-SCORE | F1=0.0000 | ROC-AUC=0.5135
+ambient_temperature_system_failure | window=200 | ISOLATION FOREST | F1=0.3374 | ROC-AUC=0.6665
+ambient_temperature_system_failure | window=200 | ENSEMBLE | F1=0.3329 | ROC-AUC=0.6323
+
+SENSITIVITY ANALYSIS: ENSEMBLE ALPHA (window=100)
+Dataset | Alpha (Z-score weight) | F1 | ROC-AUC
+machine_temperature_system_failure | alpha=0.25 | F1=0.3438 | ROC-AUC=0.9070
+machine_temperature_system_failure | alpha=0.50 | F1=0.1286 | ROC-AUC=0.8570
+machine_temperature_system_failure | alpha=0.75 | F1=0.0472 | ROC-AUC=0.7244
+ambient_temperature_system_failure | alpha=0.25 | F1=0.3358 | ROC-AUC=0.6282
+ambient_temperature_system_failure | alpha=0.50 | F1=0.3315 | ROC-AUC=0.6154
+ambient_temperature_system_failure | alpha=0.75 | F1=0.3007 | ROC-AUC=0.5840
